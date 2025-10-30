@@ -1,0 +1,37 @@
+flowchart TD
+    Start([Usuario aterriza en EbemaClick]) --> Hero{Lee Hero Section}
+    
+    Hero -->|Interesado| Explore[Explora propuesta de valor]
+    Hero -->|No interesado| Exit1([Sale del sitio])
+    
+    Explore --> Process[Lee Cómo funciona]
+    Process --> Trust[Revisa prueba social y certificaciones]
+    
+    Trust --> Decision{¿Convencido?}
+    Decision -->|Sí| Form[Va al formulario de cotización]
+    Decision -->|Necesita más info| FAQ[Lee FAQ]
+    Decision -->|No| Exit2([Sale del sitio])
+    
+    FAQ --> Decision2{¿Resuelve dudas?}
+    Decision2 -->|Sí| Form
+    Decision2 -->|No| Chat[Abre chat/contacto]
+    
+    Chat --> Form
+    
+    Form --> Fill[Completa formulario]
+    Fill --> Validate{¿Validación OK?}
+    
+    Validate -->|No| Error[Muestra errores]
+    Error --> Fill
+    
+    Validate -->|Sí| Submit[Envía cotización]
+    Submit --> Confirm[Mensaje de confirmación]
+    Confirm --> Email[Recibe email confirmación]
+    Email --> Follow[Equipo Ebema hace seguimiento]
+    Follow --> End([Proceso completado])
+    
+    style Start fill:#6d6e71,stroke:#333,stroke-width:2px,color:#fff
+    style Hero fill:#ed1c24,stroke:#333,stroke-width:2px,color:#fff
+    style Form fill:#ed1c24,stroke:#333,stroke-width:2px,color:#fff
+    style Submit fill:#ed1c24,stroke:#333,stroke-width:2px,color:#fff
+    style End fill:#6d6e71,stroke:#333,stroke-width:2px,color:#fff
